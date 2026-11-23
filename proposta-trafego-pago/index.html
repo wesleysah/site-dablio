@@ -8,7 +8,7 @@
 <meta name="robots" content="noindex,nofollow,noarchive,nosnippet,noimageindex">
 <meta name="googlebot" content="noindex,nofollow,noarchive,nosnippet,noimageindex">
 <meta name="referrer" content="no-referrer">
-<meta name="theme-color" content="#0d0d0f">
+<meta name="theme-color" content="#ffffff">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -331,6 +331,31 @@ html.intro body::after{content:"";position:fixed;inset:0;background:#050506;z-in
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
   .js .rv.pre{transform:none;opacity:1}
 }
+
+/* TEMA: branco com laranja (nov/2026). Troca as variáveis e corrige o que tinha cor fixa pensada para o fundo escuro. */
+:root{--ink:#ffffff;--ink-2:#f4f2ef;--ink-3:#e6e2dc;--bone:#16130f;--bone-dim:#5b5650;--mute:#7d776f;--line:rgba(22,19,15,.12);--sol:#f35b04;--sol-ink:#ffffff;color-scheme:light;accent-color:#f35b04;scrollbar-color:#e6e2dc #ffffff}
+.nav.solid{background:rgba(255,255,255,.9)}
+.hero-glow{background:radial-gradient(closest-side,rgba(243,91,4,.16),rgba(243,91,4,0))}
+.faixa img{filter:brightness(0);opacity:.8}
+.lq-card{box-shadow:0 26px 60px rgba(40,25,10,.18)}
+.lq-pilha i{box-shadow:0 16px 36px rgba(40,25,10,.16)}
+.leque-sites .lq-card{box-shadow:none;filter:drop-shadow(0 22px 28px rgba(40,25,10,.22)) brightness(calc(1 - var(--dim,0)))}
+.manifesto{background:var(--sol);color:#fff}
+.manifesto .eyebrow{color:rgba(255,255,255,.8)}
+.manifesto .eyebrow::before{background:#fff}
+.manifesto .w{color:rgba(255,255,255,.42)}
+.manifesto .w.on{color:#fff}
+.manifesto .pilares{border-top-color:rgba(255,255,255,.35)}
+.pilares p{color:rgba(255,255,255,.88)}
+.processo{background:var(--ink-2);color:var(--bone)}
+.estudio figcaption{color:#f4f2ef}
+.contato .eyebrow{color:rgba(255,255,255,.8)}
+.contato .btn-ghost{border-color:rgba(255,255,255,.55)}
+.contato .btn-ghost:hover{border-color:#fff}
+.contato .marca{color:rgba(255,255,255,.12)}
+html.intro body::after,.intro-wrap{background:#fff}
+/* O visualizador de páginas continua escuro para as apresentações se destacarem */
+dialog.vw{--bone:#ecebe6;--bone-dim:#a9a8a2;--ink-2:#17171b;--line:rgba(236,235,230,.14);color:var(--bone)}
 </style>
 </head>
 <body>
@@ -622,7 +647,7 @@ try{
   cv.width=W*dpr;cv.height=H*dpr;ctx.scale(dpr,dpr);
 
   /* ---------- Partículas ---------- */
-  const PAL=[[255,178,26]];
+  const PAL=[[22,19,15]];
   const P=[];
   for(let i=0;i<N;i++){
     const y=1-(i/(N-1))*2,r=Math.sqrt(1-y*y),th=i*2.399963229728653;
@@ -683,7 +708,7 @@ try{
     rot+=spin*.016+(started&&ts<1.8?ts*.012:0);
     const boom=started&&ts>=6.2;
     if(boom){ctx.globalCompositeOperation='source-over';ctx.clearRect(0,0,W,H)}
-    else{ctx.globalCompositeOperation='source-over';ctx.fillStyle='rgba(5,5,6,.34)';ctx.fillRect(0,0,W,H)}
+    else{ctx.globalCompositeOperation='source-over';ctx.fillStyle='rgba(255,255,255,.34)';ctx.fillRect(0,0,W,H)}
     ctx.globalCompositeOperation='source-over';
     const cols=PAL.map(c=>`rgb(${c[0]},${c[1]},${c[2]})`);
     const flat=started&&ts>=3.1&&ts<6.6&&ok;
