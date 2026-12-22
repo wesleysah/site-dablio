@@ -151,7 +151,7 @@ h1{font-size:clamp(40px,5.9vw,84px);line-height:1.04;letter-spacing:-.035em;font
 
 <style>
 #contato{padding-bottom:140px;justify-items:center;text-align:center;gap:30px}#contato h2{font-size:clamp(42px,7vw,84px);line-height:1.03}#contato h2 span:first-child{font-weight:300}
-footer{margin-top:72px;width:100%;display:flex;flex-direction:column;align-items:center;gap:10px;font-size:15px;color:var(--mut)}footer a{text-decoration:underline;text-underline-offset:4px}
+footer{margin-top:72px;width:100%;display:flex;flex-direction:column;align-items:center;gap:10px;font-size:15px;color:var(--mut)}footer a{padding:8px 0;text-decoration:underline;text-underline-offset:4px}
 .dock{position:fixed;z-index:5;left:50%;bottom:max(16px,env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;gap:4px;padding:6px;border-radius:99px;width:min(350px,calc(100vw - 32px))}
 .dock a{flex:1;display:grid;place-items:center;height:48px;border-radius:99px;font-weight:700;font-size:15px;transition:box-shadow .35s}.dock a.on{box-shadow:inset 0 0 0 2px var(--o)}
 dialog{border:0;padding:0;margin:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:#0b0b0c;color:#fff;overflow:hidden}
@@ -195,7 +195,7 @@ footer{margin-top:120px;padding-top:28px;border-top:1px solid #dcdce1;flex-direc
 }
 </style>
 <section class="s" id="contato"><h2><span>Vamos falar</span><span>da sua marca?</span></h2><a class="bt" href="https://wa.me/5584986178461" target="_blank" rel="noopener">Conversar no WhatsApp</a>
- <footer><a href="https://www.instagram.com/dablio_com/">Instagram</a><span>© 2026 Dáblio</span></footer></section>
+ <footer><a href="https://www.instagram.com/wesley_sah/" target="_blank" rel="noopener" aria-label="Instagram de Wesley Sá">@wesley_sah</a><span>© 2026 Dáblio</span></footer></section>
 <nav class="dock vidro" aria-label="Navegação"><a href="#topo" class="irp">Projetos</a><a href="#servicos">Serviços</a><a href="#contato">Contato</a></nav>
 <dialog id="caso" aria-label="Projeto"><div class="cab"><div><b id="cn"></b><span id="cs"></span></div><button id="fecha">Fechar</button></div><div class="pag" id="pag" tabindex="0"></div><div class="pe"><button id="ant">Anterior</button><span id="cont"></span><button id="prox">Próxima</button></div></dialog>
 
@@ -220,7 +220,7 @@ dlg.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft')
 const L=['cimsal','palac','mahindra','xcmg','pw-bajaj','beira-rio','cremolat','gelice','betel','patria-amada','tcm'];
 $('marcas').innerHTML=[0,1].map(v=>L.map(l=>`<img src="logos/${l}.svg" alt="${v?'':l}">`).join('')).join('');
 const G=[[['proj/embalagens/01','Cachaça Premium','Pátria Amada'],['proj/embalagens/11','Queijo de Coalho Lanche','Palac'],['proj/embalagens/03','Picolé de Coco','Gelice'],['proj/embalagens/06','Flor de Sal 350 g','Cimsal'],['proj/embalagens/09','Sorvetes','Gelice'],['proj/embalagens/10','Flor de Sal Alho e Limão','Cimsal, linha Salière'],['proj/embalagens/12','Açaí Tradicional 250 ml','Gelice'],['proj/embalagens/04','Requeijão Cremoso','Palac']],
-[['proj/sites/01','Débora Aires','Psicologia'],['proj/sites/02','Pura Goma','Goma de tapioca'],['proj/sites/03','E-Gráfica','Comunicação visual'],['proj/sites/04','Gelice','Sorvetes'],['proj/sites/05','Dr. Felipe Cantídio Mendes','Alergologia']]];
+[['proj/sites/01','Débora Aires','Psicologia'],['proj/sites/02','Pura Goma','Goma de tapioca'],['proj/sites/03','E-Gráfica','Comunicação visual'],['proj/sites/04','Gelice','Sorvetes'],['proj/sites/05','Dr. Felipe','Alergologia']]];
 const P=['Identidade','Embalagens','Site','Redes','Tráfego','Audiovisual'];
 $('form').innerHTML=P.map((x,i)=>`<label class="lin" for="p${i}"><b>${x}</b><input type="checkbox" role="switch" id="p${i}"></label>`).join('');
 const msg=()=>{const s=P.filter((p,i)=>$('p'+i).checked).map(p=>p.toLowerCase());const t=s.length?'Olá! Vim pelo site e quero falar sobre '+(s.length>1?s.slice(0,-1).join(', ')+' e '+s.at(-1):s[0])+'.':'Olá! Vim pelo site e quero falar sobre a minha marca.';$('vai').href='https://wa.me/5584986178461?text='+encodeURIComponent(t)};
